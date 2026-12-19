@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dsvwi24sf20m"]
+
+[ext_resource type="Script" uid="uid://w58xdglwwt72" path="res://prism.gd" id="1_ko6rx"]
+[ext_resource type="Texture2D" uid="uid://opfii3wsj84d" path="res://prism.png" id="2_iie7k"]
+
+[node name="prism" type="Node2D" unique_id=1670068857]
+script = ExtResource("1_ko6rx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1190116825]
+position = Vector2(1, 10)
+rotation = 0.7404606
+texture = ExtResource("2_iie7k")

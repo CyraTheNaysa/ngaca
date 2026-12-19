@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b1s41wtv8hcnv" path="res://laser.gd" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bxkhvpog2ucqq" path="res://wall.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://b3wcjsi8qyiex" path="res://crystal.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dsvwi24sf20m" path="res://prism.tscn" id="6_7mycd"]
 
 [node name="Main" type="Node2D" unique_id=526521751]
 script = ExtResource("1_ig7tw")
@@ -19,16 +20,27 @@ script = ExtResource("3_h2yge")
 position = Vector2(547, 169)
 
 [node name="crystal" parent="." unique_id=196958094 instance=ExtResource("5_lquwl")]
-position = Vector2(545, 419)
+position = Vector2(400, 422)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1911701060]
 
 [node name="VictoryLabel" type="Label" parent="UI" unique_id=358187935]
-offset_left = -97.0
-offset_top = -102.0
-offset_right = 1339.0
-offset_bottom = 765.0
+offset_left = 678.0
+offset_top = 63.0
+offset_right = 1020.0
+offset_bottom = 556.0
 theme_override_font_sizes/font_size = 50
 text = "wow very cool"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="timerLabel" type="Label" parent="UI" unique_id=124599810]
+offset_left = 501.0
+offset_top = 32.0
+offset_right = 611.0
+offset_bottom = 87.0
+theme_override_font_sizes/font_size = 40
+text = "0.00 s"
+
+[node name="prism" parent="." unique_id=1670068857 instance=ExtResource("6_7mycd")]
+position = Vector2(546, 418)
