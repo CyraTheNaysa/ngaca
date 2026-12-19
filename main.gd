@@ -3,8 +3,11 @@ const grid_size = 64
 const grid_width = 12
 const grid_height = 8
 var grid = []
+var win = false
+@onready var victory = $UI/VictoryLabel
 func _ready():
 	gridstart()
+	victory.visible = false
 	queue_redraw()
 func gridstart():
 	grid.clear()
@@ -13,7 +16,15 @@ func gridstart():
 		for x in range(grid_width):
 			row.append("empty")
 		grid.append(row)
-
+func checkwin():
+	var crystals = get_tree().get_nodes_in_group("crystals")
+	if crystals.is_empty():
+		return
+	for crystal in crystals:
+		if not crystal.is_active:
+			return
+	win = true
+	victory.visible = true
 func _draw():
 	var board_width = grid_width * grid_size
 	var board_height = grid_height * grid_size

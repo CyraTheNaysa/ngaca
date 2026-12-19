@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b3wcjsi8qyiex"]
+
+[ext_resource type="Script" uid="uid://bqd66gudcpmb1" path="res://crystal.gd" id="1_200vn"]
+[ext_resource type="Texture2D" uid="uid://v41p2yucg2t7" path="res://crystal.png" id="2_kxb6e"]
+[ext_resource type="Texture2D" uid="uid://7yybqdkc07l0" path="res://crystal-activated.png" id="3_gxs1y"]
+
+[node name="crystal" type="Node2D" unique_id=196958094]
+script = ExtResource("1_200vn")
+inactive_texture = ExtResource("2_kxb6e")
+active_texture = ExtResource("3_gxs1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1478514054]
+texture = ExtResource("2_kxb6e")

@@ -3,12 +3,32 @@
 [ext_resource type="Script" uid="uid://dlcp7fuqin6b8" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://6y5du1w26bmb" path="res://mirror.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://b1s41wtv8hcnv" path="res://laser.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bxkhvpog2ucqq" path="res://wall.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b3wcjsi8qyiex" path="res://crystal.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node2D" unique_id=526521751]
 script = ExtResource("1_ig7tw")
 
 [node name="Mirror" parent="." unique_id=251665469 instance=ExtResource("2_0xm2m")]
-position = Vector2(559, 301)
+position = Vector2(546, 284)
 
 [node name="laser" type="Node2D" parent="." unique_id=1641372259]
 script = ExtResource("3_h2yge")
+
+[node name="Wall" parent="." unique_id=433754232 instance=ExtResource("4_1bvp3")]
+position = Vector2(547, 169)
+
+[node name="crystal" parent="." unique_id=196958094 instance=ExtResource("5_lquwl")]
+position = Vector2(545, 419)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1911701060]
+
+[node name="VictoryLabel" type="Label" parent="UI" unique_id=358187935]
+offset_left = -97.0
+offset_top = -102.0
+offset_right = 1339.0
+offset_bottom = 765.0
+theme_override_font_sizes/font_size = 50
+text = "wow very cool"
+horizontal_alignment = 1
+vertical_alignment = 1
