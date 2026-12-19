@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://b7hri28smv2li"]
 
 [ext_resource type="Script" uid="uid://dlcp7fuqin6b8" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://6y5du1w26bmb" path="res://mirror.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://b1s41wtv8hcnv" path="res://laser.gd" id="3_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=526521751]
 script = ExtResource("1_ig7tw")
+
+[node name="Mirror" parent="." unique_id=251665469 instance=ExtResource("2_0xm2m")]
+position = Vector2(559, 301)
+
+[node name="laser" type="Node2D" parent="." unique_id=1641372259]
+script = ExtResource("3_h2yge")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://6y5du1w26bmb"]
+
+[ext_resource type="Script" uid="uid://cx8ssqyscdeq6" path="res://mirror.gd" id="1_nk6sm"]
+[ext_resource type="Texture2D" uid="uid://gt3bsdda31ms" path="res://mirror.png" id="2_dx1wu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ss1bm"]
+size = Vector2(64, 66)
+
+[node name="Mirror" type="Area2D" unique_id=251665469]
+script = ExtResource("1_nk6sm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1099459016]
+texture = ExtResource("2_dx1wu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=574588516]
+shape = SubResource("RectangleShape2D_ss1bm")

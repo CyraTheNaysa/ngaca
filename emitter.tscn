@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://tjlq324e42qy"]
+
+[ext_resource type="Script" uid="uid://ohtr4pltjpmh" path="res://emitter.gd" id="1_butph"]
+[ext_resource type="Texture2D" uid="uid://cdqcd6t67qrg8" path="res://laset-tower.png" id="2_2ci5l"]
+
+[node name="emitter" type="Node2D" unique_id=638807046]
+script = ExtResource("1_butph")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=323190989]
+texture = ExtResource("2_2ci5l")
