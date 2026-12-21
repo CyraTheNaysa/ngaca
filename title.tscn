@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bt8uot0wy8cj0"]
+
+[ext_resource type="Script" uid="uid://bhx48uahm6txa" path="res://title.gd" id="1_7lgly"]
+[ext_resource type="Texture2D" uid="uid://dqamse7nxo105" path="res://bg-title.png" id="2_0824t"]
+[ext_resource type="Texture2D" uid="uid://hllur7v7lyrj" path="res://play.png" id="3_nuqgq"]
+[ext_resource type="Texture2D" uid="uid://pqycd621img5" path="res://play-pressed.png" id="4_lx2ly"]
+[ext_resource type="Texture2D" uid="uid://bph0klufrj13k" path="res://play-hover.png" id="5_jil77"]
+[ext_resource type="Texture2D" uid="uid://c3u5rpf47npce" path="res://title.png" id="6_16uvt"]
+
+[node name="title" type="Node2D" unique_id=1533025202]
+script = ExtResource("1_7lgly")
+
+[node name="BgTitle" type="Sprite2D" parent="." unique_id=1473260159]
+position = Vector2(583.5, 317.24997)
+scale = Vector2(1.1949999, 0.7394999)
+texture = ExtResource("2_0824t")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1009559783]
+offset_left = 438.99997
+offset_top = 378.00003
+offset_right = 502.99997
+offset_bottom = 442.00003
+scale = Vector2(5, 5)
+texture_normal = ExtResource("3_nuqgq")
+texture_pressed = ExtResource("4_lx2ly")
+texture_hover = ExtResource("5_jil77")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=1597775034]
+position = Vector2(589, 281)
+scale = Vector2(1.2786363, 1.2215)
+texture = ExtResource("6_16uvt")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

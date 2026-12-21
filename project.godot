@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ngaca"
-run/main_scene="uid://b7hri28smv2li"
+run/main_scene="uid://bt8uot0wy8cj0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

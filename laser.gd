@@ -1,73 +1,85 @@
 extends Node2D
-const grid_size = 64
-const grid_width = 12
-const grid_height = 8
-const grid_origin = Vector2(192,69)
-var laser_start = Vector2(224,292)
-var laser_direction = Vector2.RIGHT
+@export var laserdirection = Vector2.RIGHT
+@export var emitter: Node2D
+@export var stepsize = 4.0
+@export var detectionradius = 24
+@export var maxsteps = 3000
+
 var laserparts = []
 func _ready():
-	calculatelaser()
+	call_deferred("calculatelaser")
 func calculatelaser():
 	laserparts.clear()
-	for crystal in get_tree().get_nodes_in_group("crystals"):
-		crystal.deactivate()
 	var mirrors = get_tree().get_nodes_in_group("mirrors")
 	var walls = get_tree().get_nodes_in_group("walls")
 	var crystals = get_tree().get_nodes_in_group("crystals")
 	var prisms = get_tree().get_nodes_in_group("prisms")
-	var beams = [{"position":laser_start, "direction": laser_direction}]
-	var visited = []
+	
+	for crystal in crystals:
+		crystal.deactivate()
+	var beams = [{"position": to_local(emitter.global_position), "direction": laserdirection.normalized()}]
 	while not beams.is_empty():
 		var beam = beams.pop_front()
-		var current_position = beam["position"]
+		var currentposition = beam["position"]
 		var direction = beam["direction"]
-		var currentpart = [current_position]
-		for i in range(100):
-			current_position += direction * grid_size
-			var cell = Vector2i(int((current_position.x - grid_origin.x)/grid_size),int((current_position.y - grid_origin.y)/grid_size))
-			if cell.x < 0 or cell.x >= grid_width:
-				break
-			if cell.x < 0 or cell.x >= grid_height:
-				break
-			currentpart.append(current_position)
-			var blocked = false
-			for wall in walls:
-				var wall_cell = Vector2i(int((wall.global_position.x - grid_origin.x)/grid_size),int((wall.global_position.y - grid_origin.y)/grid_size))
-				if cell == wall_cell:
-					blocked = true
-					break
-			if blocked:
-				break
-			for crystal in crystals:
-				var crystal_cell = Vector2i(int((crystal.global_position.x - grid_origin.x)/grid_size),int((crystal.global_position.y - grid_origin.y)/grid_size))
-				if cell == crystal_cell:
-					crystal.activate()
-			var state = str(cell) + str(direction)
+		var currentpart = [currentposition]
+		var touched = []
+		var visited = []
+		for i in range(maxsteps):
+			currentposition += direction * stepsize
+			for obj in touched.duplicate():
+				if currentposition.distance_to(to_local(obj.global_position))>detectionradius * 1.5:
+					touched.erase(obj)
+			var state = str(roundi(currentposition.x)) + "," + str(roundi(currentposition.y)) + str(direction)
 			if state in visited:
 				break
 			visited.append(state)
-			var hit_prism = false
-			for prism in prisms:
-				var prism_cell = Vector2i(int((prism.global_position.x - grid_origin.x)/grid_size), int((prism.global_position.y - grid_origin.y)/grid_size))
-				if cell == prism_cell:
-					var splitdirection = prism.splitdirection(direction)
-					beams.append({"position": current_position,"direction": splitdirection[0]})
-					beams.append({"position": current_position,"direction": splitdirection[1]})
-					hit_prism = true
+			var stopped = false
+			for wall in walls:
+				var wallpos = to_local(wall.global_position)
+				if currentposition.distance_to(wallpos) <= detectionradius:
+					print("LASER BLOCKED BY WALL: ", wall.name)
+					print("WALL POSITION: ", wallpos)
+					print("DISTANCE: ", currentposition.distance_to(wallpos))
+					stopped = true
 					break
-			if hit_prism:
+			if stopped:
+				currentpart.append(currentposition)
+				break
+			for crystal in crystals:
+				var crystalpos = to_local(crystal.global_position)
+				if currentposition.distance_to(crystalpos) <= detectionradius:
+					if crystal not in touched:
+						crystal.activate()
+						touched.append(crystal)
+			for prism in prisms:
+				var prismpos = to_local(prism.global_position)
+				if currentposition.distance_to(prismpos) <= detectionradius:
+					if prism not in touched:
+						var splitdirection = prism.splitdirection(direction)
+						beams.append({"position":currentposition, "direction": splitdirection[0]})
+						beams.append({"position": currentposition, "direction": splitdirection[1]})
+						stopped = true
+						break
+			if stopped:
+				currentpart.append(currentposition)
 				break
 			for mirror in mirrors:
-				var mirror_cell = Vector2i(int((mirror.global_position.x - grid_origin.x)/grid_size), int((mirror.global_position.y - grid_origin.y)/grid_size))
-				if cell == mirror_cell:
-					direction = mirror.reflect_direction(direction)
-					break
-		laserparts.append(currentpart)
-	queue_redraw()
-	get_parent().checkwin()
+				var mirrorpos = to_local(mirror.global_position)
+				if currentposition.distance_to(mirrorpos) <= detectionradius:
+					if mirror not in touched:
+						direction = mirror.reflect_direction(direction).normalized()
+						touched.append(mirror)
+						break
+					currentpart.append(currentposition)
+								
+			queue_redraw()
+			get_parent().checkwin()
+			
 func _draw():
 	for part in laserparts:
 		for i in range(part.size() - 1):
-			draw_line(part[i],part[i+1],Color("cyan"),10.0)
+			draw_line(part[i], part[i+1],Color("cyan"),10.0)
 			draw_line(part[i],part[i+1],Color("cyan"),4.0)
+			
+			

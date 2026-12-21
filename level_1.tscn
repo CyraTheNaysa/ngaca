@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bev2ehkpq1mv8"]
+
+[ext_resource type="Script" uid="uid://dlcp7fuqin6b8" path="res://main.gd" id="1_5hph3"]
+[ext_resource type="PackedScene" uid="uid://b2vbxw8g8fuge" path="res://level_2.tscn" id="2_bjebc"]
+[ext_resource type="PackedScene" uid="uid://6y5du1w26bmb" path="res://mirror.tscn" id="2_j7kpp"]
+[ext_resource type="Script" uid="uid://b1s41wtv8hcnv" path="res://laser.gd" id="3_bjebc"]
+[ext_resource type="PackedScene" uid="uid://bxkhvpog2ucqq" path="res://wall.tscn" id="4_5rr72"]
+[ext_resource type="PackedScene" uid="uid://b3wcjsi8qyiex" path="res://crystal.tscn" id="5_gyffv"]
+[ext_resource type="Texture2D" uid="uid://cdqcd6t67qrg8" path="res://laset-tower.png" id="8_5rr72"]
+[ext_resource type="PackedScene" uid="uid://dx4oshciol6pa" path="res://gameui.tscn" id="8_bjebc"]
+
+[node name="Main" type="Node2D" unique_id=526521751]
+script = ExtResource("1_5hph3")
+nextlevelscene = ExtResource("2_bjebc")
+
+[node name="Mirror" parent="." unique_id=251665469 instance=ExtResource("2_j7kpp")]
+position = Vector2(544, 286)
+
+[node name="laser" type="Node2D" parent="." unique_id=1641372259]
+script = ExtResource("3_bjebc")
+
+[node name="Wall" parent="." unique_id=433754232 instance=ExtResource("4_5rr72")]
+position = Vector2(672, 133)
+
+[node name="crystal" parent="." unique_id=196958094 instance=ExtResource("5_gyffv")]
+position = Vector2(544, 415)
+
+[node name="UI" parent="." unique_id=595470595 instance=ExtResource("8_bjebc")]
+
+[node name="Wall2" parent="." unique_id=173041344 instance=ExtResource("4_5rr72")]
+position = Vector2(350, 421)
+
+[node name="Emitter" type="Node2D" parent="." unique_id=1696078542]
+position = Vector2(277, 285)
+rotation = -1.6131485
+
+[node name="Sprite2D" type="Sprite2D" parent="Emitter" unique_id=669470452]
+texture = ExtResource("8_5rr72")
