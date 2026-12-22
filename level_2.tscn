@@ -37,3 +37,6 @@ position = Vector2(277, 285)
 
 [node name="Sprite2D" type="Sprite2D" parent="Emitter" unique_id=1441536930]
 texture = ExtResource("9_ehv2h")
+
+[node name="prism2" parent="." unique_id=1227220420 instance=ExtResource("6_eoq84")]
+position = Vector2(866, 137)

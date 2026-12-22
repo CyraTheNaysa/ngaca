@@ -46,6 +46,8 @@ func gridstart():
 			row.append("empty")
 		grid.append(row)
 func checkwin():
+	if gameover:
+		return
 	var crystals = get_tree().get_nodes_in_group("crystals")
 	if crystals.is_empty():
 		return
@@ -53,6 +55,7 @@ func checkwin():
 		if not crystal.is_active:
 			return
 	win = true
+	gameover = true
 	victory.visible = true
 func _draw():
 	var board_width = grid_width * grid_size
@@ -70,7 +73,9 @@ func restartgame():
 func nextlevel():
 	if nextlevelscene:
 		get_tree().paused = false
-		get_tree().change_scene_to_packed(nextlevelscene)
+		call_deferred("changetonextlevel")
+func changetonextlevel():
+	get_tree().change_scene_to_packed(nextlevelscene)
 func pausegame():
 	if gameover:
 		return

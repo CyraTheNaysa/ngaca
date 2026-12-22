@@ -7,8 +7,10 @@ extends Node2D
 
 var laserparts = []
 func _ready():
+	emitter = get_tree().current_scene.find_child("Emitter",true,false)
 	call_deferred("calculatelaser")
 func calculatelaser():
+	print("Laser Calculation started")
 	laserparts.clear()
 	var mirrors = get_tree().get_nodes_in_group("mirrors")
 	var walls = get_tree().get_nodes_in_group("walls")
@@ -18,19 +20,31 @@ func calculatelaser():
 	for crystal in crystals:
 		crystal.deactivate()
 	var beams = [{"position": to_local(emitter.global_position), "direction": laserdirection.normalized()}]
-	while not beams.is_empty():
+	var initialstate = str(roundi(beams[0]["position"].x/stepsize)) + "," + str(roundi(beams[0]["position"].y /stepsize)) + "," + str(roundf(beams[0]["direction"].x * 100))+"," + str(roundf(beams[0]["direction"].y * 100))
+	var totalbeams = 0
+	var processedstates = {}
+	var queuedstates ={}
+	queuedstates[initialstate] = true
+	while not beams.is_empty() and totalbeams < 100:
+		totalbeams += 1
+		print("Beams remaining: ", beams.size())
 		var beam = beams.pop_front()
 		var currentposition = beam["position"]
 		var direction = beam["direction"]
 		var currentpart = [currentposition]
 		var touched = []
 		var visited = []
+		if beam.has("sourceprism"):
+			touched.append(beam["sourceprism"])
+		var beamstate = str(roundi(currentposition.x / stepsize)) + "," + str(roundi(currentposition.y / stepsize)) +"," + str(roundf(direction.x * 100)) + "," + str(roundf(direction.y * 100))
+		queuedstates.erase(beamstate)
+		processedstates[beamstate] = true
 		for i in range(maxsteps):
 			currentposition += direction * stepsize
 			for obj in touched.duplicate():
 				if currentposition.distance_to(to_local(obj.global_position))>detectionradius * 1.5:
 					touched.erase(obj)
-			var state = str(roundi(currentposition.x)) + "," + str(roundi(currentposition.y)) + str(direction)
+			var state = str(roundi(currentposition.x / stepsize)) + "," + str(roundi(currentposition.y / stepsize)) + "," + str(roundf(direction.x * 100)) +"," + str(roundf(direction.y *100))
 			if state in visited:
 				break
 			visited.append(state)
@@ -38,9 +52,6 @@ func calculatelaser():
 			for wall in walls:
 				var wallpos = to_local(wall.global_position)
 				if currentposition.distance_to(wallpos) <= detectionradius:
-					print("LASER BLOCKED BY WALL: ", wall.name)
-					print("WALL POSITION: ", wallpos)
-					print("DISTANCE: ", currentposition.distance_to(wallpos))
 					stopped = true
 					break
 			if stopped:
@@ -57,8 +68,11 @@ func calculatelaser():
 				if currentposition.distance_to(prismpos) <= detectionradius:
 					if prism not in touched:
 						var splitdirection = prism.splitdirection(direction)
-						beams.append({"position":currentposition, "direction": splitdirection[0]})
-						beams.append({"position": currentposition, "direction": splitdirection[1]})
+						for newdirection in splitdirection:
+							var newstate = str(roundi(currentposition.x / stepsize)) + "," + str(roundi(newdirection.x * 100)) + "," + str(roundf(newdirection.y * 100))
+							if not processedstates.has(newstate) and not queuedstates.has(newstate):
+								queuedstates[newstate] = true
+								beams.append({"position": currentposition,"direction":newdirection,"sourceprisms":prism})
 						stopped = true
 						break
 			if stopped:
@@ -70,12 +84,14 @@ func calculatelaser():
 					if mirror not in touched:
 						direction = mirror.reflect_direction(direction).normalized()
 						touched.append(mirror)
+						currentposition = mirrorpos
 						break
-					currentpart.append(currentposition)
+			currentpart.append(currentposition)
+		laserparts.append(currentpart)
 								
-			queue_redraw()
-			get_parent().checkwin()
-			
+	queue_redraw()
+	get_parent().checkwin()
+	print("Laser Calculation finished")	
 func _draw():
 	for part in laserparts:
 		for i in range(part.size() - 1):
