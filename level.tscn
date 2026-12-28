@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://3ph573vg7tj2"]
+
+[ext_resource type="Texture2D" uid="uid://dqamse7nxo105" path="res://bg-title.png" id="1_0b4ue"]
+[ext_resource type="Script" uid="uid://ojro4cjv1aqr" path="res://level.gd" id="1_f2txt"]
+[ext_resource type="Texture2D" uid="uid://bl58mvmsgnqva" path="res://Levelpanel.png" id="2_f2txt"]
+[ext_resource type="Texture2D" uid="uid://bprucjctjrsw8" path="res://Levelpanel-pressed.png" id="3_1ainy"]
+[ext_resource type="Texture2D" uid="uid://bts64h147umbt" path="res://Levelpanel-hovered.png" id="4_n6hdu"]
+[ext_resource type="Texture2D" uid="uid://dnqem5kwvw4hr" path="res://mainmenu.png" id="6_km5ld"]
+[ext_resource type="Texture2D" uid="uid://bx2jgxrphqwub" path="res://mainmenu-pressed.png" id="7_i2t4f"]
+[ext_resource type="Texture2D" uid="uid://b28f3cd5wvvtk" path="res://mainmenu-hover.png" id="8_8cye3"]
+
+[node name="Node2D" type="Node2D" unique_id=1796568479]
+script = ExtResource("1_f2txt")
+
+[node name="BgTitle" type="Sprite2D" parent="." unique_id=1919512175]
+position = Vector2(582.5, 320)
+scale = Vector2(1.213, 0.68600005)
+texture = ExtResource("1_0b4ue")
+
+[node name="lvl1" type="TextureButton" parent="." unique_id=1934706692]
+self_modulate = Color(0.19215687, 1, 1, 1)
+offset_left = 152.00002
+offset_top = 113.0
+offset_right = 216.00002
+offset_bottom = 177.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl1" unique_id=160408588]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.0
+text = "Level 1"
+
+[node name="lvl2" type="TextureButton" parent="." unique_id=1544423704]
+self_modulate = Color(1, 0.94509804, 0, 1)
+offset_left = 331.0
+offset_top = 113.0
+offset_right = 395.0
+offset_bottom = 177.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl2" unique_id=1031758958]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.000004
+text = "Level 2"
+
+[node name="lvl3" type="TextureButton" parent="." unique_id=180466422]
+self_modulate = Color(0.03529412, 1, 0.48235294, 1)
+offset_left = 511.0
+offset_top = 112.0
+offset_right = 575.0
+offset_bottom = 176.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl3" unique_id=1730823577]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.000004
+text = "Level 3"
+
+[node name="lvl4" type="TextureButton" parent="." unique_id=1712442165]
+self_modulate = Color(0.4392157, 0.41960785, 0.32941177, 1)
+offset_left = 693.0
+offset_top = 109.0
+offset_right = 757.0
+offset_bottom = 173.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl4" unique_id=755588112]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.000004
+text = "Level 4"
+
+[node name="lvl5" type="TextureButton" parent="." unique_id=1125656011]
+self_modulate = Color(0.7647059, 0.54901963, 0.3647059, 1)
+offset_left = 881.0
+offset_top = 107.0
+offset_right = 945.0
+offset_bottom = 171.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl5" unique_id=1604132100]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.000004
+text = "Level 5"
+
+[node name="lvl6" type="TextureButton" parent="." unique_id=1523576454]
+self_modulate = Color(1, 0, 1, 1)
+offset_left = 151.00014
+offset_top = 313.0
+offset_right = 215.00014
+offset_bottom = 377.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl6" unique_id=620487361]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.000004
+text = "Level 6"
+
+[node name="lvl7" type="TextureButton" parent="." unique_id=1667399108]
+offset_left = 330.0
+offset_top = 313.0
+offset_right = 394.0
+offset_bottom = 377.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl7" unique_id=1044716787]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.000004
+text = "Level 7"
+
+[node name="lvl8" type="TextureButton" parent="." unique_id=905871349]
+self_modulate = Color(0.09019608, 0.57254905, 0, 1)
+offset_left = 511.0
+offset_top = 315.0
+offset_right = 575.0
+offset_bottom = 379.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl8" unique_id=479428817]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.000004
+text = "Level 8"
+
+[node name="lvl9" type="TextureButton" parent="." unique_id=2098794921]
+self_modulate = Color(0.5882353, 0.14509805, 0.105882354, 1)
+offset_left = 695.00006
+offset_top = 314.00003
+offset_right = 759.00006
+offset_bottom = 378.00003
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl9" unique_id=528144887]
+layout_mode = 0
+offset_left = 5.5999994
+offset_top = 12.000001
+offset_right = 59.6
+offset_bottom = 35.000004
+text = "Level 9"
+
+[node name="lvl10" type="TextureButton" parent="." unique_id=1092378590]
+self_modulate = Color(0.7281437, 0.6560644, 0.30178857, 1)
+offset_left = 884.0
+offset_top = 310.00003
+offset_right = 948.0
+offset_bottom = 374.00003
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_f2txt")
+texture_pressed = ExtResource("3_1ainy")
+texture_hover = ExtResource("4_n6hdu")
+
+[node name="Label" type="Label" parent="lvl10" unique_id=708315252]
+layout_mode = 0
+offset_left = 4.799999
+offset_top = 13.999989
+offset_right = 59.8
+offset_bottom = 36.999992
+theme_override_font_sizes/font_size = 14
+text = "Level 10"
+
+[node name="menu" type="TextureButton" parent="." unique_id=985374343]
+offset_left = 30.0
+offset_top = 19.0
+offset_right = 94.0
+offset_bottom = 83.0
+texture_normal = ExtResource("6_km5ld")
+texture_pressed = ExtResource("7_i2t4f")
+texture_hover = ExtResource("8_8cye3")
+
+[connection signal="pressed" from="lvl1" to="." method="_on_lvl_1_pressed"]
+[connection signal="pressed" from="lvl2" to="." method="_on_lvl_2_pressed"]
+[connection signal="pressed" from="lvl3" to="." method="_on_lvl_3_pressed"]
+[connection signal="pressed" from="lvl4" to="." method="_on_lvl_4_pressed"]
+[connection signal="pressed" from="lvl5" to="." method="_on_lvl_5_pressed"]
+[connection signal="pressed" from="lvl6" to="." method="_on_lvl_6_pressed"]
+[connection signal="pressed" from="lvl7" to="." method="_on_lvl_7_pressed"]
+[connection signal="pressed" from="lvl8" to="." method="_on_lvl_8_pressed"]
+[connection signal="pressed" from="lvl9" to="." method="_on_lvl_9_pressed"]
+[connection signal="pressed" from="lvl10" to="." method="_on_lvl_10_pressed"]
+[connection signal="pressed" from="menu" to="." method="_on_menu_pressed"]

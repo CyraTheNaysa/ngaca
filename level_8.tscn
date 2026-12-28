@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://blww034epo8m4"]
 
 [ext_resource type="Script" uid="uid://dlcp7fuqin6b8" path="res://main.gd" id="1_23fq3"]
-[ext_resource type="PackedScene" uid="uid://bt8uot0wy8cj0" path="res://title.tscn" id="2_mjcbx"]
+[ext_resource type="PackedScene" uid="uid://bn6cr6ffc2v8" path="res://level_9.tscn" id="2_23fq3"]
 [ext_resource type="Texture2D" uid="uid://dldatpikhbjwp" path="res://bg.png" id="3_ms1hu"]
 [ext_resource type="PackedScene" uid="uid://6y5du1w26bmb" path="res://mirror.tscn" id="4_ddlhw"]
 [ext_resource type="Script" uid="uid://b1s41wtv8hcnv" path="res://laser.gd" id="5_w53co"]
@@ -13,8 +13,7 @@
 
 [node name="Main" type="Node2D" unique_id=526521751]
 script = ExtResource("1_23fq3")
-nextlevelscene = ExtResource("2_mjcbx")
-nextbutton_text = "To Title Screen"
+nextlevelscene = ExtResource("2_23fq3")
 
 [node name="Bg" type="TextureRect" parent="." unique_id=377542939]
 offset_left = -2.0
@@ -24,20 +23,20 @@ offset_bottom = 713.0
 texture = ExtResource("3_ms1hu")
 
 [node name="Mirror" parent="." unique_id=251665469 instance=ExtResource("4_ddlhw")]
-position = Vector2(762, 382)
+position = Vector2(496, 577)
 
 [node name="laser" type="Node2D" parent="." unique_id=1641372259 node_paths=PackedStringArray("emitter")]
 script = ExtResource("5_w53co")
 emitter = NodePath("../Emitter")
 
 [node name="Wall" parent="." unique_id=433754232 instance=ExtResource("6_6muk6")]
-position = Vector2(284, 387)
+position = Vector2(976, 588)
 
 [node name="crystal" parent="." unique_id=196958094 instance=ExtResource("7_ebxmt")]
-position = Vector2(863, 290)
+position = Vector2(191, 76)
 
 [node name="prism" parent="." unique_id=1670068857 instance=ExtResource("8_3ejit")]
-position = Vector2(755, 164)
+position = Vector2(505, 74)
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1647928568]
 layer = -1
@@ -61,19 +60,37 @@ position = Vector2(277, 285)
 texture = ExtResource("10_y5omc")
 
 [node name="prism2" parent="." unique_id=308455922 instance=ExtResource("8_3ejit")]
-position = Vector2(555, 263)
+position = Vector2(391, 273)
+
+[node name="prism3" parent="." unique_id=1967921354 instance=ExtResource("8_3ejit")]
+position = Vector2(719, 347)
+
+[node name="prism4" parent="." unique_id=2135994642 instance=ExtResource("8_3ejit")]
+position = Vector2(1080, 492)
 
 [node name="crystal2" parent="." unique_id=175143282 instance=ExtResource("7_ebxmt")]
-position = Vector2(960, 368)
+position = Vector2(967, 74)
 
 [node name="crystal3" parent="." unique_id=1879112106 instance=ExtResource("7_ebxmt")]
-position = Vector2(673, 381)
+position = Vector2(609, 575)
 
 [node name="Mirror2" parent="." unique_id=614961423 instance=ExtResource("4_ddlhw")]
-position = Vector2(565, 385)
+position = Vector2(598, 78)
 
 [node name="Mirror3" parent="." unique_id=777050954 instance=ExtResource("4_ddlhw")]
-position = Vector2(865, 172)
+position = Vector2(976, 504)
 
 [node name="Mirror4" parent="." unique_id=1832659101 instance=ExtResource("4_ddlhw")]
-position = Vector2(870, 377)
+position = Vector2(719, 279)
+
+[node name="Mirror5" parent="." unique_id=1151557939 instance=ExtResource("4_ddlhw")]
+position = Vector2(970, 369)
+
+[node name="Mirror6" parent="." unique_id=2066084616 instance=ExtResource("4_ddlhw")]
+position = Vector2(489, 283)
+
+[node name="Mirror7" parent="." unique_id=304902471 instance=ExtResource("4_ddlhw")]
+position = Vector2(392, 368)
+
+[node name="Mirror8" parent="." unique_id=59174055 instance=ExtResource("4_ddlhw")]
+position = Vector2(187, 284)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dro8d13061iae"]
 
 [ext_resource type="Script" uid="uid://dlcp7fuqin6b8" path="res://main.gd" id="1_12rt6"]
-[ext_resource type="PackedScene" uid="uid://bt8uot0wy8cj0" path="res://title.tscn" id="2_n5k06"]
+[ext_resource type="PackedScene" uid="uid://blww034epo8m4" path="res://level_8.tscn" id="2_n5k06"]
 [ext_resource type="PackedScene" uid="uid://6y5du1w26bmb" path="res://mirror.tscn" id="2_w0fgk"]
 [ext_resource type="Script" uid="uid://b1s41wtv8hcnv" path="res://laser.gd" id="3_0wqyy"]
 [ext_resource type="PackedScene" uid="uid://bxkhvpog2ucqq" path="res://wall.tscn" id="4_axb3o"]
@@ -14,7 +14,6 @@
 [node name="Main" type="Node2D" unique_id=526521751]
 script = ExtResource("1_12rt6")
 nextlevelscene = ExtResource("2_n5k06")
-nextbutton_text = "To Title Screen"
 
 [node name="Bg" type="TextureRect" parent="." unique_id=377542939]
 offset_left = -2.0

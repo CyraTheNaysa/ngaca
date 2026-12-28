@@ -24,20 +24,23 @@ offset_bottom = 713.0
 texture = ExtResource("3_iqnen")
 
 [node name="Mirror" parent="." unique_id=251665469 instance=ExtResource("4_bx6au")]
-position = Vector2(762, 382)
+position = Vector2(538, 381)
+
+[node name="Mirror6" parent="." unique_id=810848179 instance=ExtResource("4_bx6au")]
+position = Vector2(877, 475)
 
 [node name="laser" type="Node2D" parent="." unique_id=1641372259 node_paths=PackedStringArray("emitter")]
 script = ExtResource("5_348an")
 emitter = NodePath("../Emitter")
 
 [node name="Wall" parent="." unique_id=433754232 instance=ExtResource("6_1jiv0")]
-position = Vector2(284, 387)
+position = Vector2(190, 289)
 
 [node name="crystal" parent="." unique_id=196958094 instance=ExtResource("7_it1pm")]
-position = Vector2(863, 290)
+position = Vector2(878, 291)
 
 [node name="prism" parent="." unique_id=1670068857 instance=ExtResource("8_o1gv2")]
-position = Vector2(755, 164)
+position = Vector2(536, 277)
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1647928568]
 layer = -1
@@ -61,19 +64,25 @@ position = Vector2(277, 285)
 texture = ExtResource("10_dr5ep")
 
 [node name="prism2" parent="." unique_id=308455922 instance=ExtResource("8_o1gv2")]
-position = Vector2(555, 263)
+position = Vector2(392, 273)
+
+[node name="prism3" parent="." unique_id=960103506 instance=ExtResource("8_o1gv2")]
+position = Vector2(706, 254)
 
 [node name="crystal2" parent="." unique_id=175143282 instance=ExtResource("7_it1pm")]
-position = Vector2(960, 368)
+position = Vector2(646, 147)
 
 [node name="crystal3" parent="." unique_id=1879112106 instance=ExtResource("7_it1pm")]
-position = Vector2(673, 381)
+position = Vector2(470, 382)
 
 [node name="Mirror2" parent="." unique_id=614961423 instance=ExtResource("4_bx6au")]
-position = Vector2(565, 385)
+position = Vector2(193, 149)
 
 [node name="Mirror3" parent="." unique_id=777050954 instance=ExtResource("4_bx6au")]
-position = Vector2(865, 172)
+position = Vector2(535, 473)
+
+[node name="Mirror5" parent="." unique_id=1705489229 instance=ExtResource("4_bx6au")]
+position = Vector2(650, 379)
 
 [node name="Mirror4" parent="." unique_id=1832659101 instance=ExtResource("4_bx6au")]
-position = Vector2(870, 377)
+position = Vector2(396, 381)
