@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dlcp7fuqin6b8" path="res://main.gd" id="1_tac4s"]
 [ext_resource type="PackedScene" uid="uid://vhax7ahrjcxw" path="res://level_6.tscn" id="2_kcwpe"]
 [ext_resource type="PackedScene" uid="uid://6y5du1w26bmb" path="res://mirror.tscn" id="2_qhsfq"]
+[ext_resource type="Texture2D" uid="uid://dldatpikhbjwp" path="res://bg.png" id="3_2etst"]
 [ext_resource type="Script" uid="uid://b1s41wtv8hcnv" path="res://laser.gd" id="3_kcwpe"]
 [ext_resource type="PackedScene" uid="uid://bxkhvpog2ucqq" path="res://wall.tscn" id="4_j6qfn"]
 [ext_resource type="PackedScene" uid="uid://b3wcjsi8qyiex" path="res://crystal.tscn" id="5_2etst"]
@@ -14,21 +15,28 @@
 script = ExtResource("1_tac4s")
 nextlevelscene = ExtResource("2_kcwpe")
 
+[node name="Bg" type="TextureRect" parent="." unique_id=1509029261]
+offset_left = -2.0
+offset_top = -66.0
+offset_right = 1164.0
+offset_bottom = 713.0
+texture = ExtResource("3_2etst")
+
 [node name="Mirror" parent="." unique_id=251665469 instance=ExtResource("2_qhsfq")]
-position = Vector2(546, 284)
+position = Vector2(403, 420)
 
 [node name="laser" type="Node2D" parent="." unique_id=1641372259 node_paths=PackedStringArray("emitter")]
 script = ExtResource("3_kcwpe")
 emitter = NodePath("../Emitter")
 
 [node name="Wall" parent="." unique_id=433754232 instance=ExtResource("4_j6qfn")]
-position = Vector2(547, 169)
+position = Vector2(732, 276)
 
 [node name="crystal" parent="." unique_id=196958094 instance=ExtResource("5_2etst")]
-position = Vector2(400, 422)
+position = Vector2(345, 187)
 
 [node name="prism" parent="." unique_id=1670068857 instance=ExtResource("6_vw43l")]
-position = Vector2(546, 418)
+position = Vector2(403, 276)
 
 [node name="UI" parent="." unique_id=595470595 instance=ExtResource("8_kcwpe")]
 
@@ -37,3 +45,33 @@ position = Vector2(277, 285)
 
 [node name="Sprite2D" type="Sprite2D" parent="Emitter" unique_id=238436369]
 texture = ExtResource("9_j6qfn")
+
+[node name="crystal2" parent="." unique_id=296767771 instance=ExtResource("5_2etst")]
+position = Vector2(807, 276)
+
+[node name="Mirror2" parent="." unique_id=813846831 instance=ExtResource("2_qhsfq")]
+position = Vector2(538, 284)
+
+[node name="Mirror3" parent="." unique_id=1621428780 instance=ExtResource("2_qhsfq")]
+position = Vector2(538, 416)
+
+[node name="Mirror4" parent="." unique_id=1486501689 instance=ExtResource("2_qhsfq")]
+position = Vector2(727, 417)
+
+[node name="prism2" parent="." unique_id=197391523 instance=ExtResource("6_vw43l")]
+position = Vector2(731, 334)
+
+[node name="prism3" parent="." unique_id=481016117 instance=ExtResource("6_vw43l")]
+position = Vector2(334, 408)
+
+[node name="Mirror5" parent="." unique_id=1191966392 instance=ExtResource("2_qhsfq")]
+position = Vector2(809, 354)
+
+[node name="Mirror6" parent="." unique_id=2051419601 instance=ExtResource("2_qhsfq")]
+position = Vector2(809, 111)
+
+[node name="Mirror7" parent="." unique_id=2063082922 instance=ExtResource("2_qhsfq")]
+position = Vector2(535, 112)
+
+[node name="prism4" parent="." unique_id=75649699 instance=ExtResource("6_vw43l")]
+position = Vector2(534, 186)

@@ -2,7 +2,7 @@ extends Node2D
 const grid_size = 64
 const grid_width = 12
 const grid_height = 8
-var time = 5.0
+var time = 20.0
 var gameover = false
 @onready var timer_label = $UI/timerLabel
 @onready var game_over_panel = $UI/gameover
@@ -16,6 +16,7 @@ var win = false
 @export var nextbutton_text = "Next Level"
 var is_paused = false
 var movecounter = 0
+var backgroundtween: Tween
 @onready var movelabel = $UI/movelabel
 func _ready():
 	gridstart()
@@ -28,6 +29,23 @@ func _ready():
 	$UI/pause/mainmenubutton.pressed.connect(returntotitle)
 	restart.pressed.connect(restartgame)
 	$UI/victory/nextlevel.pressed.connect(nextlevel)
+	var backgroundtints = [
+	Color("#FFC247"),
+	Color("#35C98A"),
+	Color("#20C4D8"),
+	Color("#E85DFF"),
+	Color("#F04F4F"),
+	Color("#8BCB35"),
+	Color("#4169E1"),
+	Color("#FF69B4"),
+	Color("#FF8C00"),
+	Color("#00A878"),
+	Color("#B8D8FF")
+	]
+	$Bg.modulate = backgroundtints.pick_random()
+	backgroundtween = create_tween().set_loops()
+	backgroundtween.tween_property($Bg, "modulate",backgroundtints.pick_random(), 4.0)
+	backgroundtween.tween_interval(1.0)
 func _process(delta):
 	if gameover:
 		return
@@ -36,7 +54,7 @@ func _process(delta):
 	if time <= 0:
 		time = 0
 		gameover = true
-		timer_label.text = "Next Level"
+		timer_label.text = "0.0 s"
 		game_over_panel.show()
 func gridstart():
 	grid.clear()

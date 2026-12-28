@@ -11,8 +11,8 @@
 script = ExtResource("1_7lgly")
 
 [node name="BgTitle" type="Sprite2D" parent="." unique_id=1473260159]
-position = Vector2(583.5, 317.24997)
-scale = Vector2(1.1949999, 0.7394999)
+position = Vector2(572, 397.00006)
+scale = Vector2(1.4540001, 1.044)
 texture = ExtResource("2_0824t")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1009559783]

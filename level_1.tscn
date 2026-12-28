@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dlcp7fuqin6b8" path="res://main.gd" id="1_5hph3"]
 [ext_resource type="PackedScene" uid="uid://b2vbxw8g8fuge" path="res://level_2.tscn" id="2_bjebc"]
 [ext_resource type="PackedScene" uid="uid://6y5du1w26bmb" path="res://mirror.tscn" id="2_j7kpp"]
+[ext_resource type="Texture2D" uid="uid://dldatpikhbjwp" path="res://bg.png" id="3_5rr72"]
 [ext_resource type="Script" uid="uid://b1s41wtv8hcnv" path="res://laser.gd" id="3_bjebc"]
 [ext_resource type="PackedScene" uid="uid://bxkhvpog2ucqq" path="res://wall.tscn" id="4_5rr72"]
 [ext_resource type="PackedScene" uid="uid://b3wcjsi8qyiex" path="res://crystal.tscn" id="5_gyffv"]
@@ -12,6 +13,13 @@
 [node name="Main" type="Node2D" unique_id=526521751]
 script = ExtResource("1_5hph3")
 nextlevelscene = ExtResource("2_bjebc")
+
+[node name="Bg" type="TextureRect" parent="." unique_id=1671936048]
+offset_left = -2.0
+offset_top = -66.0
+offset_right = 1164.0
+offset_bottom = 713.0
+texture = ExtResource("3_5rr72")
 
 [node name="Mirror" parent="." unique_id=251665469 instance=ExtResource("2_j7kpp")]
 position = Vector2(544, 286)
@@ -24,6 +32,14 @@ position = Vector2(672, 133)
 
 [node name="crystal" parent="." unique_id=196958094 instance=ExtResource("5_gyffv")]
 position = Vector2(544, 415)
+
+[node name="Label" type="Label" parent="." unique_id=1130904634]
+offset_left = 588.0
+offset_top = 264.0
+offset_right = 1097.0
+offset_bottom = 313.0
+theme_override_font_sizes/font_size = 35
+text = "<- click on the mirror to rotate"
 
 [node name="UI" parent="." unique_id=595470595 instance=ExtResource("8_bjebc")]
 
