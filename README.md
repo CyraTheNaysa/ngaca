@@ -17,3 +17,7 @@ The game features:
 Made with Godot, fueled by my amazing playlist. NO AI WERE USED (AI slop bores me)
 Play the game on your browser, demo link: https://acarhitam.itch.io/ngaca
 Thankyou :D
+
+<img width="1440" height="900" alt="aw4" src="https://github.com/user-attachments/assets/74161d80-b083-463e-8324-c3cc35f094f6" />
+<img width="1440" height="900" alt="aw2" src="https://github.com/user-attachments/assets/cde85280-43ec-431e-a5b1-33c7804ff6f5" />
+<img width="1440" height="900" alt="aw3" src="https://github.com/user-attachments/assets/abcb8d7b-7873-46ac-ba4b-c0594cb76dbb" />
