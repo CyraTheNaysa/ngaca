@@ -2,6 +2,7 @@ A 2D puzzle game where your goal is to activate every crystal using laser. Posit
 
 Controls:
 - Left Mouse Button, Rotate mirrors
+
 The game features:
 - 10 levels
 - Interactive mirrors that redirect laser beams
@@ -12,7 +13,7 @@ The game features:
 - Move counter to track your progress
 - Cool background
 - Pause menu, Game Over screen, and Victory screen
-Made with Godot, fueled by my amazing playlist. NO AI WERE USED (AI slop bores me)
 
+Made with Godot, fueled by my amazing playlist. NO AI WERE USED (AI slop bores me)
 Play the game on your browser, demo link: https://acarhitam.itch.io/ngaca
 Thankyou :D
